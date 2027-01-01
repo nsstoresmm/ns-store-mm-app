@@ -1,0 +1,16 @@
+{
+    "name": "NS STORE-ELS-BZA",
+    "short_name": "NS STORE",
+    "description": "Non Stock Store Material Management System - Electric Loco Shed, Vijayawada",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#4c3424",
+    "theme_color": "#4c3424",
+    "icons": [
+          { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+          { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" },
+          { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+    ]
+}
