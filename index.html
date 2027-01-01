@@ -23,25 +23,46 @@
             text-align:center; padding:24px; box-sizing:border-box;
       }
       #loading img { width:96px; height:96px; border-radius:20px; margin-bottom:16px; }
+      #open-btn {
+            margin-top:24px; padding:14px 28px; font-size:17px; font-weight:bold;
+            background:#e0c997; color:#4c3424; border:none; border-radius:10px;
+            display:none;
+      }
     </style>
   </head>
   <body>
 
     <div id="loading">
         <img src="icons/icon.svg" alt="NS Store">
-        <div>Opening NS STORE-ELS-BZA&hellip;</div>
+        <div id="status-text">Opening NS STORE-ELS-BZA&hellip;</div>
+        <button id="open-btn">Open NS STORE-ELS-BZA</button>
     </div>
-  
-  <script>
-      var target = 'https://script.google.com/macros/s/AKfycbzkmUsKd679y3u-rbTb0s6eLh-Q5xXRbByAtC5lYdrueS6dv95yvnZa2V-xmxnVpnSm/exec';
-      window.location.replace(target);
 
-      if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function () {
-                    navigator.serviceWorker.register('service-worker.js').catch(function () {});
-            });
-      }
-        </script>
+    <script>
+        var target = 'https://script.google.com/macros/s/AKfycbzkmUsKd679y3u-rbTb0s6eLh-Q5xXRbByAtC5lYdrueS6dv95yvnZa2V-xmxnVpnSm/exec';
+
+        var isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                               window.navigator.standalone === true;
+
+        var btn = document.getElementById('open-btn');
+        var statusText = document.getElementById('status-text');
+
+        if (isStandalone) {
+              window.location.replace(target);
+        } else {
+              statusText.textContent = 'Add this page to your Home Screen to install NS STORE-ELS-BZA.';
+              btn.style.display = 'inline-block';
+              btn.addEventListener('click', function () {
+                      window.location.href = target;
+              });
+        }
+
+        if ('serviceWorker' in navigator) {
+              window.addEventListener('load', function () {
+                      navigator.serviceWorker.register('service-worker.js').catch(function () {});
+              });
+        }
+          </script>
 
   </body>
 </html>
