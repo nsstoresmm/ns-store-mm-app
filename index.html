@@ -17,56 +17,24 @@
   
   <style>
       html, body { margin:0; padding:0; height:100%; width:100%; background:#4c3424; overflow:hidden; }
-      #app-frame {
-            border:0; width:100vw; height:100vh;
-            height:100dvh;
-            display:block;
-      }
       #loading {
             position:fixed; inset:0; display:flex; flex-direction:column; align-items:center;
             justify-content:center; background:#4c3424; color:#f1e6d2; font-family:sans-serif;
             text-align:center; padding:24px; box-sizing:border-box;
       }
       #loading img { width:96px; height:96px; border-radius:20px; margin-bottom:16px; }
-      #loading a { color:#f1e6d2; }
     </style>
   </head>
   <body>
 
     <div id="loading">
         <img src="icons/icon.svg" alt="NS Store">
-        <div>Loading NS STORE-ELS-BZA&hellip;</div>
-      <noscript>
-            <p>Open the app directly:
-                  <a href="https://script.google.com/macros/s/AKfycbzkmUsKd679y3u-rbTb0s6eLh-Q5xXRbByAtC5lYdrueS6dv95yvnZa2V-xmxnVpnSm/exec">
-                    NS STORE-ELS-BZA
-                  </a>
-            </p>
-      </noscript>
+        <div>Opening NS STORE-ELS-BZA&hellip;</div>
     </div>
   
-  <iframe
-      id="app-frame"
-      src="https://script.google.com/macros/s/AKfycbzkmUsKd679y3u-rbTb0s6eLh-Q5xXRbByAtC5lYdrueS6dv95yvnZa2V-xmxnVpnSm/exec"
-      title="NS STORE-ELS-BZA"
-      allow="clipboard-write"
-      style="opacity:0;"
-    ></iframe>
-  
   <script>
-      var frame = document.getElementById('app-frame');
-      var loading = document.getElementById('loading');
-      var shown = false;
-
-      function showApp() {
-            if (shown) return;
-            shown = true;
-            frame.style.opacity = '1';
-            loading.style.display = 'none';
-      }
-
-      frame.addEventListener('load', showApp);
-      setTimeout(showApp, 6000);
+      var target = 'https://script.google.com/macros/s/AKfycbzkmUsKd679y3u-rbTb0s6eLh-Q5xXRbByAtC5lYdrueS6dv95yvnZa2V-xmxnVpnSm/exec';
+      window.location.replace(target);
 
       if ('serviceWorker' in navigator) {
             window.addEventListener('load', function () {
